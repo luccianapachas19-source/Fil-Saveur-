@@ -1,11 +1,18 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600&display=swap');
 
+/* =====================================
+   PALETA Y CONFIGURACIÓN GENERAL
+===================================== */
+
 :root {
-  --vino: #240810;
-  --borgoña: #410e1b;
-  --dorado: #d6ad65;
-  --oro-claro: #f0d69a;
-  --crema: #fff5e8;
+  --crema: #FFF5E8;
+  --beige: #F5E8D5;
+  --arena: #E8D2B5;
+  --borgona: #6B2638;
+  --dorado: #C49A55;
+  --marron: #49352F;
+  --blanco: #FFFCF7;
 }
 
 * {
@@ -23,44 +30,31 @@ body {
   font-family: 'Montserrat', sans-serif;
   background:
     radial-gradient(ellipse at 50% 12%,
-      #551322 0%, #310b16 42%, #18050b 100%);
+      #7A3948 0%, var(--borgona) 45%, #3D1722 100%);
   background-attachment: fixed;
 }
 
-/* LOGO DE FIL & SAVEUR */
-.logo-fil {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 58px;
-  height: 58px;
-  flex-shrink: 0;
+img {
+  max-width: 100%;
 }
 
-.logo-fil img {
-  width: 100%;
-  height: 100%;
-  max-width: 58px;
-  max-height: 58px;
-  object-fit: contain;
-  display: block;
-}
-
-/* Curvas doradas a ambos lados */
+/* =====================================
+   DECORACIÓN LATERAL
+===================================== */
 
 body::before,
 body::after {
   content: "";
   position: fixed;
   top: 0;
-  width: 180px;
+  width: 130px;
   height: 100vh;
   pointer-events: none;
   z-index: 0;
-  opacity: .8;
+  opacity: .45;
   background-repeat: no-repeat;
   background-size: 100% 100%;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 900' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23d6ad65'%3E%3Cpath stroke-width='2' d='M5 0 C160 120 15 240 110 390 S25 700 5 900'/%3E%3Cpath stroke-width='1' d='M20 0 C175 120 30 240 125 390 S40 700 20 900'/%3E%3Cpath stroke-width='1' d='M35 0 C190 120 45 240 140 390 S55 700 35 900'/%3E%3C/g%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 900' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23C49A55'%3E%3Cpath stroke-width='2' d='M5 0 C160 120 15 240 110 390 S25 700 5 900'/%3E%3Cpath stroke-width='1' d='M20 0 C175 120 30 240 125 390 S40 700 20 900'/%3E%3Cpath stroke-width='1' d='M35 0 C190 120 45 240 140 390 S55 700 35 900'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 body::before {
@@ -72,10 +66,16 @@ body::after {
   transform: scaleX(-1);
 }
 
-header, main, footer {
+header,
+main,
+footer {
   position: relative;
   z-index: 1;
 }
+
+/* =====================================
+   ENCABEZADO E IDENTIDAD
+===================================== */
 
 header {
   display: flex;
@@ -83,39 +83,82 @@ header {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 18px;
-  padding: 22px 7%;
-  background: #230810;
-  border-bottom: 1px solid var(--dorado);
-  box-shadow: 0 4px 24px #100307;
+  padding: 15px 6%;
+  background: var(--crema);
+  border-bottom: 2px solid var(--dorado);
+  box-shadow: 0 4px 18px rgba(30, 10, 15, .15);
+}
+
+.identidad {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-fil {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  min-width: 50px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.logo-fil img {
+  display: block;
+  width: 50px;
+  height: 50px;
+  max-width: 50px;
+  max-height: 50px;
+  object-fit: contain;
 }
 
 .marca {
+  margin: 0;
+  color: var(--borgona);
   font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 34px;
+  font-size: 30px;
   font-weight: 700;
-  color: var(--oro-claro);
-  letter-spacing: 1px;
+  letter-spacing: .5px;
+  text-decoration: none;
+  white-space: nowrap;
 }
 
 nav {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 24px;
 }
 
 a {
-  color: var(--oro-claro);
+  color: var(--borgona);
   text-decoration: none;
 }
 
 nav a {
-  font-size: 13px;
-  letter-spacing: 1px;
+  color: var(--borgona);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .5px;
+  transition: color .2s;
 }
 
 a:hover {
-  color: white;
+  color: var(--dorado);
 }
+
+.inicio {
+  color: var(--borgona);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* =====================================
+   CONTENIDO PRINCIPAL
+===================================== */
 
 main {
   width: min(1100px, 88%);
@@ -123,48 +166,11 @@ main {
   padding: 50px 0;
 }
 
-/* Portada */
-
-.hero {
-  min-height: 480px;
-  display: grid;
-  place-items: center;
-  text-align: center;
-  padding: 50px 25px;
-  border: 1px solid var(--dorado);
-  outline: 1px solid #a87b3d;
-  outline-offset: -10px;
-  background:
-    linear-gradient(90deg,
-      #210710e8, #320b16aa, #210710e8),
-    url("imagenes/fondo-navidad.jpg") center/cover;
-  box-shadow: 0 15px 40px #160309;
-}
-
-.hero h1 {
-  margin: 10px 0;
-  font: 700 clamp(55px, 9vw, 105px)
-    'Cormorant Garamond', Georgia, serif;
-  color: var(--oro-claro);
-  line-height: .95;
-}
-
-.hero p {
-  max-width: 580px;
-  margin: 20px auto;
-  line-height: 1.8;
-}
-
-.slogan {
-  color: var(--oro-claro);
-  font-family: Georgia, serif;
-  font-style: italic;
-  font-size: 21px;
-}
-
-h1, h2, h3 {
+h1,
+h2,
+h3 {
+  color: var(--crema);
   font-family: 'Cormorant Garamond', Georgia, serif;
-  color: var(--oro-claro);
   font-weight: 600;
 }
 
@@ -179,6 +185,53 @@ h2 {
 p {
   line-height: 1.75;
 }
+
+/* =====================================
+   PORTADA PRINCIPAL
+===================================== */
+
+.hero {
+  min-height: 480px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 50px 25px;
+  border: 1px solid var(--dorado);
+  outline: 1px solid rgba(196, 154, 85, .6);
+  outline-offset: -10px;
+  background:
+    linear-gradient(90deg,
+      rgba(61, 23, 34, .88),
+      rgba(107, 38, 56, .65),
+      rgba(61, 23, 34, .88)),
+    url("imagenes/fondo-navidad.jpg") center/cover;
+  box-shadow: 0 15px 40px rgba(30, 10, 15, .25);
+}
+
+.hero h1 {
+  margin: 10px 0;
+  color: var(--crema);
+  font: 700 clamp(55px, 9vw, 105px)
+    'Cormorant Garamond', Georgia, serif;
+  line-height: .95;
+}
+
+.hero p {
+  max-width: 580px;
+  margin: 20px auto;
+  line-height: 1.8;
+}
+
+.slogan {
+  color: #F0D69A;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: 23px;
+}
+
+/* =====================================
+   SECCIONES
+===================================== */
 
 .seccion {
   padding: 45px 25px;
@@ -196,13 +249,14 @@ p {
   margin: 15px auto;
 }
 
-/* Categorías y catálogo */
+/* =====================================
+   TARJETAS DE CATEGORÍAS Y PRODUCTOS
+===================================== */
 
 .categorias,
 #catalogo {
   display: grid;
-  grid-template-columns:
-    repeat(auto-fit, minmax(230px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
   gap: 24px;
 }
 
@@ -212,10 +266,10 @@ p {
   position: relative;
   overflow: hidden;
   padding: 26px;
-  background: linear-gradient(145deg, #48101d, #250812);
+  background: var(--crema);
   border: 1px solid var(--dorado);
-  border-radius: 4px;
-  box-shadow: 0 8px 22px #14040a;
+  border-radius: 12px;
+  box-shadow: 0 8px 22px rgba(30, 10, 15, .15);
 }
 
 .categoria,
@@ -228,27 +282,24 @@ p {
 .categoria:hover,
 .producto:hover {
   transform: translateY(-5px);
-  box-shadow: 0 12px 28px #16050b;
-}
-
-.categoria::before,
-.producto::before {
-  content: "";
-  position: absolute;
-  inset: 7px;
-  border: 1px solid #d6ad6540;
-  pointer-events: none;
+  box-shadow: 0 12px 28px rgba(30, 10, 15, .22);
 }
 
 .categoria h2,
 .producto h2 {
   margin: 12px 0;
+  color: var(--borgona);
 }
 
 .categoria p,
 .producto p {
   position: relative;
+  color: var(--marron);
 }
+
+/* =====================================
+   BOTONES
+===================================== */
 
 .boton,
 .categoria a {
@@ -256,241 +307,77 @@ p {
   align-self: center;
   margin-top: auto;
   padding: 12px 24px;
-  border: 1px solid var(--dorado);
-  border-radius: 2px;
-  color: var(--oro-claro);
-  background: #2a0a13;
+  border: 1px solid var(--borgona);
+  border-radius: 25px;
+  color: white;
+  background: var(--borgona);
   text-align: center;
-  font-size: 13px;
-  letter-spacing: 1px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .5px;
   transition: background .2s, color .2s;
 }
 
 .boton:hover,
 .categoria a:hover {
-  background: var(--dorado);
-  color: var(--vino);
+  background: var(--crema);
+  color: var(--borgona);
+  border-color: var(--dorado);
 }
 
-/* Fotografías para las tres categorías */
+/* =====================================
+   FONDOS DE LAS CATEGORÍAS
+===================================== */
 
 .categoria.cocina {
   background:
-    linear-gradient(#210710c9, #210710ed),
+    linear-gradient(rgba(73, 35, 42, .76), rgba(73, 35, 42, .88)),
     url("imagenes/cocina.jpg") center/cover;
 }
 
 .categoria.costura {
   background:
-    linear-gradient(#210710c9, #210710ed),
+    linear-gradient(rgba(73, 35, 42, .76), rgba(73, 35, 42, .88)),
     url("imagenes/costura.jpg") center/cover;
 }
 
 .categoria.manualidades {
   background:
-    linear-gradient(#210710c9, #210710ed),
+    linear-gradient(rgba(73, 35, 42, .76), rgba(73, 35, 42, .88)),
     url("imagenes/manualidades.jpg") center/cover;
 }
+
+.categoria.cocina h2,
+.categoria.costura h2,
+.categoria.manualidades h2,
+.categoria.cocina p,
+.categoria.costura p,
+.categoria.manualidades p {
+  color: var(--crema);
+}
+
+/* =====================================
+   PIE DE PÁGINA
+===================================== */
 
 footer {
   padding: 35px 20px;
   text-align: center;
-  color: var(--oro-claro);
-  background: #230810;
-  border-top: 1px solid var(--dorado);
+  color: var(--crema);
+  background: var(--borgona);
+  border-top: 2px solid var(--dorado);
 }
 
-@media (max-width: 700px) {
-  body::before,
-  body::after {
-    width: 55px;
-    opacity: .35;
-  }
-
-  header {
-    justify-content: center;
-  }
-
-  nav {
-    justify-content: center;
-    gap: 14px;
-  }
-
-  main {
-    width: 92%;
-    padding: 25px 0;
-  }
-
-  .hero {
-    min-height: 400px;
-  }
+footer strong {
+  color: #F0D69A;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 22px;
 }
 
-/* IDENTIDAD DE LA MARCA */
-.identidad {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
+/* =====================================
+   ASISTENTE KIKI
+===================================== */
 
-.identidad .marca {
-  margin: 0;
-  white-space: nowrap;
-}
-
-@media (max-width: 760px) {
-  .logo-fil {
-    width: 45px;
-    height: 45px;
-  }
-
-  .logo-fil img {
-    max-width: 60px;
-    max-height: 60px;
-  }
-
-  .marca {
-    font-size: 37px;
-  }
-}
-
-/* CONFIGURACIÓN GLOBAL DEL LOGO */
-header .logo-fil {
-  display: inline-flex !important;
-  width: 50px !important;
-  height: 50px !important;
-  min-width: 50px !important;
-  max-width: 50px !important;
-  flex: 0 0 50px !important;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-
-header .logo-fil img {
-  display: block !important;
-  width: 50px !important;
-  height: 50px !important;
-  max-width: 50px !important;
-  max-height: 50px !important;
-  object-fit: contain !important;
-}
-
-/* CELULARES */
-@media (max-width: 760px) {
-  header .logo-fil {
-    width: 42px !important;
-    height: 42px !important;
-    min-width: 42px !important;
-    max-width: 42px !important;
-    flex-basis: 42px !important;
-  }
-
-  header .logo-fil img {
-    width: 42px !important;
-    height: 42px !important;
-    max-width: 42px !important;
-    max-height: 42px !important;
-  }
-}
-/* ENCABEZADO Y LOGO */
-.encabezado {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  padding: 14px 6% !important;
-  min-height: 78px;
-}
-
-.identidad {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.logo-fil {
-  display: flex !important;
-  align-items: center;
-  justify-content: center;
-  width: 48px !important;
-  height: 48px !important;
-  min-width: 48px !important;
-  flex-shrink: 0;
-  overflow: hidden;
-}
-
-.logo-fil img {
-  display: block !important;
-  width: 48px !important;
-  height: 48px !important;
-  max-width: 48px !important;
-  max-height: 48px !important;
-  object-fit: contain !important;
-}
-
-.marca {
-  font-size: 27px !important;
-  white-space: nowrap;
-}
-
-.inicio {
-  font-size: 14px;
-}
-
-@media (max-width: 600px) {
-  .logo-fil {
-    width: 40px !important;
-    height: 40px !important;
-    min-width: 40px !important;
-  }
-
-  .logo-fil img {
-    width: 40px !important;
-    height: 40px !important;
-    max-width: 40px !important;
-    max-height: 40px !important;
-  }
-
-  .marca {
-    font-size: 23px !important;
-  }
-}
-/* Tamaño del logo en la página de productos */
-header .logo-fil {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 50px;
-  height: 50px;
-  flex: 0 0 50px;
-  overflow: hidden;
-}
-
-header .logo-fil img {
-  display: block;
-  width: 50px !important;
-  height: 50px !important;
-  max-width: 50px !important;
-  max-height: 50px !important;
-  object-fit: contain;
-}
-
-@media (max-width: 760px) {
-  header .logo-fil {
-    width: 42px;
-    height: 42px;
-    flex-basis: 42px;
-  }
-
-  header .logo-fil img {
-    width: 42px !important;
-    height: 42px !important;
-    max-width: 42px !important;
-    max-height: 42px !important;
-  }
-}
-/* ASISTENTE KIKI */
-/* Kiki: esquina inferior izquierda */
 .kiki-asistente {
   position: fixed;
   left: 22px;
@@ -505,16 +392,16 @@ header .logo-fil img {
 
 .kiki-boton {
   position: relative;
-  width: 135px;
-  height: 135px;
+  width: 115px;
+  height: 115px;
   padding: 10px;
-  border: 2px solid #d6ad65;
+  border: 2px solid var(--dorado);
   border-radius: 50%;
-  background: radial-gradient(circle, #641421, #320912);
+  background: radial-gradient(circle, #FFF5E8, #E8D2B5);
   box-shadow:
-    0 0 0 4px #320912,
-    0 0 0 6px #d6ad65,
-    0 8px 22px #100307;
+    0 0 0 4px var(--borgona),
+    0 0 0 6px var(--dorado),
+    0 8px 22px rgba(30, 10, 15, .3);
   cursor: pointer;
 }
 
@@ -529,7 +416,7 @@ header .logo-fil img {
 .kiki-boton::after {
   content: "✦";
   position: absolute;
-  color: #f0d69a;
+  color: var(--dorado);
   font-size: 23px;
   pointer-events: none;
 }
@@ -548,11 +435,13 @@ header .logo-fil img {
   display: none;
   width: min(290px, calc(100vw - 40px));
   padding: 18px;
-  background: #fff5e8;
-  color: #360b17;
-  border: 2px solid #d6ad65;
-  box-shadow: 0 8px 25px #100307;
-  font-family: Georgia, serif;
+  background: var(--crema);
+  color: var(--borgona);
+  border: 2px solid var(--dorado);
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(30, 10, 15, .25);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 17px;
   line-height: 1.6;
   text-align: center;
 }
@@ -561,77 +450,79 @@ header .logo-fil img {
   display: block;
 }
 
-@media (max-width: 700px) {
-  .kiki-asistente {
-    left: 14px;
-    bottom: 15px;
-  }
+/* =====================================
+   FORMULARIO DE PEDIDOS
+===================================== */
 
-  .kiki-boton {
-    width: 95px;
-    height: 95px;
-  }
-}
-
-/* FORMULARIO DE PEDIDOS - FIL & SAVEUR */
 .pedido {
+  display: block;
   width: 100%;
-  max-width: 950px;
+  max-width: 1100px;
   margin: 40px auto;
   padding: 45px 55px;
-  background: #fff5e8;
-  border: 2px solid #d6a64b;
-  border-radius: 20px;
-  color: #641421;
-  box-sizing: border-box;
-  box-shadow: 0 12px 35px #10030780;
+  background: var(--crema);
+  border: 2px solid var(--dorado);
+  border-radius: 18px;
+  color: var(--borgona);
+  box-shadow: 0 12px 35px rgba(30, 10, 15, .15);
 }
 
-/* TÍTULO DEL PRODUCTO */
+body:has(.pedido) main {
+  width: 96%;
+  max-width: 1500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
 .pedido h2 {
-  text-align: center;
-  color: #941f2b;
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 38px;
+  width: 100%;
   margin: 5px 0 25px;
+  color: var(--borgona);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 42px;
   line-height: 1.2;
+  text-align: center;
 }
 
-/* DESCRIPCIÓN DEL PRODUCTO */
 .pedido p {
-  max-width: 780px;
-  margin: 0 auto 28px;
-  color: #641421;
+  width: 100%;
+  max-width: 900px;
+  margin: 15px auto 30px;
+  color: var(--marron);
   font-size: 15px;
   line-height: 1.9;
   text-align: center;
 }
 
-/* FORMULARIO */
 .pedido form {
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
-/* ETIQUETAS */
 .pedido label {
-  font-weight: bold;
   margin-top: 10px;
-  color: #641421;
+  color: var(--borgona);
+  font-weight: 600;
 }
 
-/* CAMPOS */
 .pedido input,
-.pedido textarea {
+.pedido textarea,
+.pedido select {
   width: 100%;
   padding: 14px;
-  border: 1px solid #d6a64b;
+  border: 1px solid var(--arena);
   border-radius: 9px;
   background: white;
-  color: #410e1b;
+  color: var(--marron);
   font: inherit;
-  box-sizing: border-box;
+}
+
+.pedido input:focus,
+.pedido textarea:focus,
+.pedido select:focus {
+  outline: 2px solid var(--dorado);
+  border-color: var(--dorado);
 }
 
 .pedido textarea {
@@ -639,31 +530,91 @@ header .logo-fil img {
   min-height: 120px;
 }
 
-/* BOTÓN */
 .pedido button {
   margin-top: 20px;
   padding: 15px;
-  border: none;
-  border-radius: 9px;
-  background: #941f2b;
-  color: #fff5e8;
-  font-weight: bold;
-  font-size: 15px;
+  border: 1px solid var(--borgona);
+  border-radius: 25px;
+  background: var(--borgona);
+  color: var(--crema);
+  font-weight: 600;
+  font-size: 14px;
   cursor: pointer;
   transition: .3s;
 }
 
 .pedido button:hover {
-  background: #28533b;
+  background: var(--dorado);
+  border-color: var(--dorado);
+  color: var(--marron);
   transform: translateY(-2px);
 }
 
-/* ADAPTACIÓN PARA CELULARES */
-@media (max-width: 700px) {
+/* =====================================
+   ADAPTACIÓN A CELULARES
+===================================== */
+
+@media (max-width: 760px) {
+  body::before,
+  body::after {
+    width: 45px;
+    opacity: .2;
+  }
+
+  header {
+    justify-content: center;
+    padding: 13px 5%;
+  }
+
+  nav {
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .logo-fil {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+  }
+
+  .logo-fil img {
+    width: 42px;
+    height: 42px;
+    max-width: 42px;
+    max-height: 42px;
+  }
+
+  .marca {
+    font-size: 25px;
+  }
+
+  main {
+    width: 92%;
+    padding: 30px 0;
+  }
+
+  .hero {
+    min-height: 400px;
+  }
+
+  .kiki-asistente {
+    left: 14px;
+    bottom: 15px;
+  }
+
+  .kiki-boton {
+    width: 85px;
+    height: 85px;
+  }
+
   .pedido {
     width: 100%;
-    padding: 28px 20px;
+    padding: 25px 18px;
     margin: 25px auto;
+  }
+
+  body:has(.pedido) main {
+    width: 94%;
   }
 
   .pedido h2 {
@@ -676,107 +627,20 @@ header .logo-fil img {
   }
 }
 
-
-.pedido h2 {
-  text-align: center;
-  color: #941f2b;
-  font-family: Georgia, serif;
-}
-
-.pedido form {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.pedido label {
-  font-weight: bold;
-  margin-top: 8px;
-}
-
-.pedido input,
-.pedido textarea {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #d6a64b;
-  border-radius: 8px;
-  background: white;
-  font: inherit;
-  box-sizing: border-box;
-}
-
-.pedido textarea {
-  resize: vertical;
-  min-height: 110px;
-}
-
-.pedido button {
-  margin-top: 15px;
-  padding: 13px;
-  border: none;
-  border-radius: 8px;
-  background: #941f2b;
-  color: #fff5e8;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.pedido button:hover {
-  background: #28533b;
-}
-
-/* =================================
-   AMPLIAR TODA LA SECCIÓN DE PEDIDOS
-   ================================= */
-
-/* Ampliar el espacio principal */
-body:has(.pedido) main {
-  width: 96% !important;
-  max-width: 1500px !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-}
-
-/* Ampliar el formulario */
-.pedido {
-  display: block !important;
-  width: 100% !important;
-  max-width: 1100px !important;
-  min-width: 0 !important;
-  margin: 40px auto !important;
-  padding: 45px 65px !important;
-}
-
-/* Mejorar el espacio del título */
-.pedido h2 {
-  width: 100% !important;
-  font-size: 42px !important;
-  line-height: 1.2 !important;
-  text-align: center !important;
-}
-
-/* Mejorar el espacio de la descripción */
-.pedido p {
-  width: 100% !important;
-  max-width: 900px !important;
-  margin: 15px auto 30px !important;
-  font-size: 16px !important;
-  line-height: 1.9 !important;
-  text-align: center !important;
-}
-
-/* Adaptación para celulares */
-@media (max-width: 700px) {
-  body:has(.pedido) main {
-    width: 94% !important;
+@media (max-width: 420px) {
+  .marca {
+    font-size: 22px;
   }
 
-  .pedido {
-    width: 100% !important;
-    padding: 25px 18px !important;
+  nav {
+    gap: 10px;
   }
 
-  .pedido h2 {
-    font-size: 30px !important;
+  nav a {
+    font-size: 11px;
+  }
+
+  .hero {
+    min-height: 350px;
   }
 }
