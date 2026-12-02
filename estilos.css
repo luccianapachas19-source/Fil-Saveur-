@@ -664,8 +664,8 @@ body:has(.pedido) main {
   .hero {
     min-height: 350px;
   }
-.categoria.cocina p,
-.categoria.costura p,
-.categoria.manualidades p {
+   .categoria.cocina p,
+   .categoria.costura p,
+   .categoria.manualidades p {
   color: #000000 !important;
 }
