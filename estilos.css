@@ -556,11 +556,11 @@ body:has(.pedido) main {
    ADAPTACIÓN A CELULARES
 ===================================== */
 
-@media (max-width: 760px) {
-  body::before,
-  body::after {
-    width: 45px;
-    opacity: .2;
+@media (max-width: 700px) {
+  .kiki-asistente {
+    left: 14px;
+    right: auto;
+    bottom: 15px;
   }
 
   header {
