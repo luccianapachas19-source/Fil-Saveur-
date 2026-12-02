@@ -669,3 +669,6 @@ body:has(.pedido) main {
    .categoria.manualidades p {
   color: #000000 !important;
 }
+.categorias .categoria p {
+  color: #000000 !important;
+}
