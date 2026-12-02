@@ -357,7 +357,11 @@ p {
 .categoria.manualidades p {
   color: var(--crema);
 }
-
+.categoria-card h3,
+.categoria-card p,
+.categoria-card a {
+  color: #49352F;
+}
 /* =====================================
    PIE DE PÁGINA
 ===================================== */
