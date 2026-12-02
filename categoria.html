@@ -1,253 +1,448 @@
+
 <!DOCTYPE html>
 <html lang="es">
-  <style>
-:root {
-  --vino: #19050b;
-  --borgoña: #360b17;
-  --dorado: #d6ad65;
-  --oro-claro: #f0d69a;
-  --crema: #fff5e8;
-}
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  color: var(--crema);
-  font-family: Georgia, serif;
-  background:
-    radial-gradient(ellipse at 50% 0%, #4a1322, #210811 48%, #130409 100%) !important;
-  background-attachment: fixed !important;
-}
-
-body::before,
-body::after {
-  content: "";
-  position: fixed;
-  top: 0;
-  bottom: 0;
-  width: 110px;
-  pointer-events: none;
-  z-index: 0;
-  opacity: .75;
-  background:
-    repeating-radial-gradient(
-      ellipse at left center,
-      transparent 0 12px,
-      #d6ad65 13px 14px,
-      transparent 15px 25px
-    );
-  mask-image: linear-gradient(90deg, black, transparent);
-}
-
-body::before { left: 0; }
-body::after { right: 0; transform: scaleX(-1); }
-
-header, main, footer {
-  position: relative;
-  z-index: 1;
-}
-
-header {
-  background: #210811 !important;
-  border-bottom: 2px solid var(--dorado) !important;
-  box-shadow: 0 5px 0 #210811, 0 6px 0 #8c6534;
-}
-
-h1, h2, h3 {
-  color: var(--oro-claro) !important;
-  font-family: Georgia, serif !important;
-  font-weight: normal !important;
-}
-
-main {
-  max-width: 1150px;
-  margin: auto;
-  padding: 55px 6%;
-}
-
-main h1 {
-  text-align: center;
-  letter-spacing: 2px;
-  text-shadow: 0 3px 15px #120308;
-}
-
-#catalogo {
-  display: grid !important;
-  grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
-  gap: 26px;
-  margin-top: 35px;
-}
-
-.producto, .ficha {
-  position: relative;
-  overflow: hidden;
-  padding: 32px !important;
-  border: 1px solid var(--dorado) !important;
-  border-radius: 0 !important;
-  background:
-    radial-gradient(ellipse at top, #591626, #2c0a14 65%, #1c070e) !important;
-  box-shadow: 0 12px 28px #100307;
-  transition: transform .25s, box-shadow .25s;
-}
-
-.producto::before, .ficha::before {
-  content: "";
-  position: absolute;
-  inset: 8px;
-  border: 1px solid #d6ad6560;
-  pointer-events: none;
-}
-
-.producto::after, .ficha::after {
-  content: "";
-  position: absolute;
-  top: 15px;
-  right: 15px;
-  width: 25px;
-  height: 25px;
-  border-top: 2px solid var(--dorado);
-  border-right: 2px solid var(--dorado);
-  pointer-events: none;
-}
-
-.producto:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 18px 35px #100307;
-}
-
-.producto h2 {
-  font-size: 32px;
-  margin: 16px 0 8px;
-}
-
-.producto p, .ficha p {
-  line-height: 1.75;
-}
-
-.boton {
-  display: inline-block;
-  padding: 12px 22px;
-  border: 1px solid var(--dorado) !important;
-  border-radius: 0 !important;
-  background: #250a13 !important;
-  color: var(--oro-claro) !important;
-  text-decoration: none;
-  letter-spacing: 1px;
-}
-
-.boton:hover {
-  background: var(--dorado) !important;
-  color: var(--vino) !important;
-}
-
-footer {
-  border-top: 2px solid var(--dorado);
-  background: #210811 !important;
-}
-
-@media (max-width: 700px) {
-  body::before, body::after {
-    width: 35px;
-    opacity: .35;
-  }
-
-  main {
-    padding: 35px 5%;
-  }
-}
-    .imagen-producto {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  border: 1px solid #d6ad65;
-  margin: 12px 0;
-}
-</style>
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo | Fil & Saveur</title>
+
   <link rel="stylesheet" href="estilos.css">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="estilos.css">
-<title>Catálogo | Fil & Saveur</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Georgia,serif;background:#320912;color:#fff5e8}
-header{padding:24px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #d6ad65}
-.marca{font-size:25px;color:#f0d69a}
-a{color:#f0d69a;text-decoration:none}
-main{max-width:1100px;margin:auto;padding:45px 6%}
-h1{font-size:clamp(36px,6vw,65px);font-weight:normal;color:#f0d69a;margin:10px 0}
-.intro{max-width:650px;line-height:1.7;margin-bottom:35px}
-#catalogo{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
-.producto{padding:25px;border:1px solid #d6ad65;border-radius:16px;background:linear-gradient(145deg,#641421,#3b1019);display:flex;flex-direction:column}
-.numero{font-size:13px;color:#d6ad65;letter-spacing:2px}
-h2{font-weight:normal;color:#f0d69a}
-p{line-height:1.6}
-.boton{display:inline-block;border:1px solid #d6ad65;border-radius:25px;padding:10px 18px;margin-top:auto;text-align:center}
-.boton:hover{background:#d6ad65;color:#320912}
-footer{text-align:center;padding:30px;color:#d6ad65}
-</style>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --crema: #FFF5E8;
+      --beige: #F5E8D5;
+      --arena: #E8D2B5;
+      --borgona: #6B2638;
+      --dorado: #C49A55;
+      --marron: #49352F;
+      --blanco: #FFFCF7;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body.pagina-categoria {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--marron);
+      font-family: 'Montserrat', sans-serif;
+      background:
+        radial-gradient(circle at top, #fffaf1 0%, var(--crema) 55%, var(--beige) 100%);
+      background-attachment: fixed;
+    }
+
+    .encabezado {
+      position: relative;
+      z-index: 2;
+      padding: 15px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      background: rgba(255, 252, 247, 0.96);
+      border-bottom: 2px solid var(--dorado);
+      box-shadow: 0 4px 15px rgba(73, 53, 47, 0.08);
+    }
+
+    .identidad {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .logo-fil img {
+      display: block;
+      width: 65px;
+      height: 65px;
+      object-fit: contain;
+    }
+
+    .marca {
+      color: var(--borgona);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .inicio {
+      padding: 10px 22px;
+      color: var(--borgona);
+      border: 1px solid var(--dorado);
+      border-radius: 25px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .inicio:hover {
+      color: white;
+      background: var(--borgona);
+      border-color: var(--borgona);
+    }
+
+    main {
+      width: 100%;
+      max-width: 1200px;
+      margin: auto;
+      padding: 65px 6% 85px;
+    }
+
+    .numero {
+      margin: 0 0 12px;
+      color: var(--dorado);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--borgona);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(42px, 7vw, 68px);
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .intro {
+      max-width: 650px;
+      margin: 15px auto 45px;
+      color: var(--marron);
+      font-size: 14px;
+      line-height: 1.9;
+      text-align: center;
+    }
+
+    #catalogo {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 28px;
+    }
+
+    .producto {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      padding: 13px;
+      background: var(--blanco);
+      border: 1px solid #E8D2B5;
+      border-radius: 15px;
+      box-shadow: 0 7px 22px rgba(73, 53, 47, 0.08);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .producto:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 14px 28px rgba(73, 53, 47, 0.14);
+    }
+
+    .imagen-producto {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 10px;
+      background: var(--beige);
+    }
+
+    .contenido-producto {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 15px 9px 9px;
+    }
+
+    .producto .numero {
+      margin: 0 0 8px;
+      color: var(--dorado);
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-align: left;
+    }
+
+    .producto h2 {
+      margin: 0 0 10px;
+      color: var(--borgona);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 27px;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .producto p {
+      margin: 0 0 14px;
+      color: var(--marron);
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .precio {
+      margin: auto 0 15px;
+      color: var(--borgona);
+      font-size: 17px;
+      font-weight: 600;
+    }
+
+    .precio span {
+      color: #92734C;
+      font-size: 11px;
+      font-weight: 400;
+    }
+
+    .boton {
+      display: block;
+      width: 100%;
+      padding: 12px 18px;
+      color: white;
+      background: var(--borgona);
+      border: 1px solid var(--borgona);
+      border-radius: 25px;
+      text-align: center;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      transition: 0.3s;
+    }
+
+    .boton:hover {
+      color: var(--borgona);
+      background: var(--crema);
+      border-color: var(--dorado);
+    }
+
+    .mensaje {
+      grid-column: 1 / -1;
+      padding: 35px 20px;
+      color: var(--marron);
+      background: var(--blanco);
+      border: 1px solid var(--arena);
+      border-radius: 12px;
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    footer {
+      padding: 28px 15px;
+      color: var(--crema);
+      background: var(--borgona);
+      border-top: 3px solid var(--dorado);
+      text-align: center;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    footer strong {
+      color: #F0D69A;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 19px;
+    }
+
+    @media (max-width: 600px) {
+      .encabezado {
+        padding: 12px 5%;
+      }
+
+      .logo-fil img {
+        width: 48px;
+        height: 48px;
+      }
+
+      .marca {
+        font-size: 25px;
+      }
+
+      .inicio {
+        padding: 9px 15px;
+        font-size: 11px;
+      }
+
+      main {
+        padding: 45px 5% 60px;
+      }
+
+      #catalogo {
+        grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+        gap: 15px;
+      }
+
+      .producto {
+        padding: 9px;
+      }
+
+      .contenido-producto {
+        padding: 12px 5px 5px;
+      }
+
+      .producto h2 {
+        font-size: 23px;
+      }
+
+      .producto p {
+        font-size: 11px;
+      }
+
+      .precio {
+        font-size: 15px;
+      }
+
+      .boton {
+        padding: 10px 8px;
+        font-size: 11px;
+      }
+    }
+  </style>
 </head>
-<body>
-<header class="encabezado">
-  <div class="identidad">
-    <a href="index.html" class="logo-fil">
-      <img src="logo.png" alt="Logo de Fil & Saveur">
-    </a>
-    <a href="index.html" class="marca">Fil & Saveur</a>
-  </div>
 
-  <a href="index.html" class="inicio">Inicio</a>
-</header>
-<main>
-<p class="numero">CATÁLOGO NAVIDEÑO</p>
-<h1 id="titulo">Nuestros productos</h1>
-<p class="intro" id="descripcion">Descubre nuestros regalos artesanales.</p>
-<div id="catalogo"></div>
-</main>
-<footer>Hecho con pasión, servido con amor</footer>
+<body class="pagina-categoria">
 
-<script src="catalogo.js"></script>
-<script>
-const tipo = new URLSearchParams(location.search).get("tipo");
+  <header class="encabezado">
+    <div class="identidad">
+      <a href="index.html" class="logo-fil">
+        <img src="logo.png" alt="Logo de Fil & Saveur">
+      </a>
 
-const categorias = {
-  cocina: "Cocina",
-  costura: "Costura",
-  manualidades: "Manualidades"
-};
+      <a href="index.html" class="marca">Fil & Saveur</a>
+    </div>
 
-const contenedor = document.getElementById("catalogo");
+    <a href="index.html" class="inicio">Inicio</a>
+  </header>
 
-if (typeof productos === "undefined") {
-  contenedor.textContent = "No se pudo cargar catalogo.js. Verifica que el archivo esté guardado en la misma carpeta.";
-} else if (!categorias[tipo]) {
-  contenedor.textContent = "Categoría no válida. Regresa al inicio.";
-} else {
-  document.getElementById("titulo").textContent = categorias[tipo];
-  document.getElementById("descripcion").textContent =
-    "Explora nuestros siete productos artesanales de " + categorias[tipo] + ".";
+  <main>
+    <p class="numero">CATÁLOGO NAVIDEÑO</p>
 
-  const lista = productos.filter(p => p.categoria === tipo);
+    <h1 id="titulo">Nuestros productos</h1>
 
-  if (lista.length === 0) {
-    contenedor.textContent = "No hay productos disponibles.";
-  } else {
-    lista.forEach(p => {
-      const tarjeta = document.createElement("article");
-      tarjeta.className = "producto";
-      tarjeta.innerHTML = `
-        <span class="numero">PRODUCTO ${String(p.id).padStart(2,"0")}</span>
-        <h2>${p.nombre}</h2>
-<p>${p.descripcion}</p>
-        <a class="boton" href="producto.html?id=${p.id}">
-          Ver producto
-        </a>
-      `;
-      contenedor.appendChild(tarjeta);
-    });
-  }
-}
-</script>
+    <p class="intro" id="descripcion">
+      Descubre nuestros regalos artesanales, elaborados con dedicación y cariño para compartir una Navidad especial.
+    </p>
+
+    <div id="catalogo"></div>
+  </main>
+
+  <footer>
+    <strong>Fil & Saveur</strong>
+    <p>Hecho con pasión, servido con amor</p>
+    <p>The Luz en Loop · 2026</p>
+  </footer>
+
+  <script src="catalogo.js"></script>
+
+  <script>
+    const tipo = new URLSearchParams(location.search).get("tipo");
+
+    const categorias = {
+      cocina: "Cocina",
+      costura: "Costura",
+      manualidades: "Manualidades"
+    };
+
+    const contenedor = document.getElementById("catalogo");
+
+    function mostrarMensaje(texto) {
+      const mensaje = document.createElement("p");
+      mensaje.className = "mensaje";
+      mensaje.textContent = texto;
+      contenedor.appendChild(mensaje);
+    }
+
+    if (typeof productos === "undefined") {
+      mostrarMensaje(
+        "No se pudo cargar el catálogo. Verifica que catalogo.js esté guardado en la misma carpeta."
+      );
+
+    } else if (!categorias[tipo]) {
+      document.getElementById("titulo").textContent = "Categoría no disponible";
+      document.getElementById("descripcion").textContent =
+        "Regresa al inicio para explorar nuestras categorías.";
+      mostrarMensaje("La categoría seleccionada no es válida.");
+
+    } else {
+      document.getElementById("titulo").textContent = categorias[tipo];
+
+      document.getElementById("descripcion").textContent =
+        "Explora nuestros productos de " + categorias[tipo] +
+        ", preparados y elaborados con dedicación para esta Navidad.";
+
+      const lista = productos.filter(p => p.categoria === tipo);
+
+      if (lista.length === 0) {
+        mostrarMensaje("Todavía no hay productos disponibles en esta categoría.");
+
+      } else {
+        lista.forEach(p => {
+          const tarjeta = document.createElement("article");
+          tarjeta.className = "producto";
+
+          const imagen = document.createElement("img");
+          imagen.className = "imagen-producto";
+          imagen.src = p.imagen || "logo.png";
+          imagen.alt = p.nombre;
+          imagen.loading = "lazy";
+
+          imagen.onerror = function () {
+            this.onerror = null;
+            this.src = "logo.png";
+          };
+
+          const contenido = document.createElement("div");
+          contenido.className = "contenido-producto";
+
+          const numero = document.createElement("span");
+          numero.className = "numero";
+          numero.textContent =
+            "PRODUCTO " + String(p.id).padStart(2, "0");
+
+          const nombre = document.createElement("h2");
+          nombre.textContent = p.nombre;
+
+          const descripcion = document.createElement("p");
+          descripcion.textContent = p.descripcion;
+
+          contenido.appendChild(numero);
+          contenido.appendChild(nombre);
+          contenido.appendChild(descripcion);
+
+          if (p.precio !== undefined && p.precio !== null) {
+            const precio = document.createElement("div");
+            precio.className = "precio";
+
+            const monto = Number(p.precio).toFixed(2);
+            precio.textContent = "S/ " + monto;
+
+            if (p.unidad) {
+              const unidad = document.createElement("span");
+              unidad.textContent = " · " + p.unidad;
+              precio.appendChild(unidad);
+            }
+
+            contenido.appendChild(precio);
+          }
+
+          const boton = document.createElement("a");
+          boton.className = "boton";
+          boton.href = "producto.html?id=" + encodeURIComponent(p.id);
+          boton.textContent = "Ver producto";
+
+          contenido.appendChild(boton);
+
+          tarjeta.appendChild(imagen);
+          tarjeta.appendChild(contenido);
+
+          contenedor.appendChild(tarjeta);
+        });
+      }
+    }
+  </script>
+
 </body>
 </html>
