@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 
@@ -139,6 +140,38 @@
       min-height: 180px;
       background: #210811;
       border: 1px solid var(--dorado);
+    }
+
+    .precio-producto {
+      color: var(--oro-claro);
+      font-size: 26px;
+      font-weight: bold;
+      margin-top: 15px;
+    }
+
+    .unidad-producto {
+      font-size: 15px;
+      font-weight: normal;
+    }
+
+    .pago-yape {
+      margin-top: 30px;
+      padding: 25px;
+      text-align: center;
+      background: #210811;
+      border: 1px solid var(--dorado);
+    }
+
+    .qr-yape {
+      display: block;
+      width: 210px;
+      max-width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      margin: 20px auto;
+      padding: 8px;
+      background: white;
+      border: 2px solid var(--dorado);
     }
 
     .pedido {
@@ -300,6 +333,15 @@
           </a>
         `;
       } else {
+
+        const precioHTML = typeof producto.precio === "number"
+          ? `S/ ${producto.precio.toFixed(2)}`
+          : "Consultar precio";
+
+        const unidadHTML = producto.unidad
+          ? `<span class="unidad-producto">${producto.unidad}</span>`
+          : "";
+
         ficha.innerHTML = `
           <small>
             FIL & SAVEUR · ${producto.categoria.toUpperCase()}
@@ -308,6 +350,7 @@
           <h1>${producto.nombre}</h1>
 
           <div class="detalle-regalo">
+
             ${producto.imagen ? `
               <img
                 class="imagen-regalo"
@@ -318,15 +361,41 @@
 
             <div class="descripcion-regalo">
               <h2>Nuestro producto: ${producto.nombre}</h2>
+
               <p>${producto.descripcion}</p>
+
+              <div class="precio-producto">
+                ${precioHTML}
+                ${unidadHTML}
+              </div>
             </div>
+
           </div>
+
+          <section class="pago-yape">
+            <h2>¡Paga fácilmente con Yape!</h2>
+
+            <p>
+              Escanea nuestro código QR para realizar tu pago.
+            </p>
+
+            <img
+              class="qr-yape"
+              src="yape.jpg"
+              alt="Código QR de Yape de Fil & Saveur"
+            >
+
+            <p>
+              Una vez realizado el pago, conserva tu comprobante.
+            </p>
+          </section>
 
           <section class="pedido">
             <h2>Haz tu pedido</h2>
 
             <p>
-              Completa los datos para personalizar tu regalo.
+              Completa los datos necesarios para solicitar tu producto
+              y personalizar tu regalo.
             </p>
 
             <form id="formPedido">
@@ -414,6 +483,7 @@
                 role="status"
                 aria-live="polite"
               ></p>
+
             </form>
           </section>
 
