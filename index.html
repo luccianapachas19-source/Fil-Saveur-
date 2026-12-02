@@ -1,161 +1,7 @@
+
 <!DOCTYPE html>
 <html lang="es">
-  <style>
-:root {
-  --vino: #19050b;
-  --borgoña: #360b17;
-  --dorado: #d6ad65;
-  --oro-claro: #f0d69a;
-  --crema: #fff5e8;
-}
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  color: var(--crema);
-  font-family: Georgia, serif;
-  background:
-    radial-gradient(ellipse at 50% 0%, #4a1322, #210811 48%, #130409 100%) !important;
-  background-attachment: fixed !important;
-}
-
-body::before,
-body::after {
-  content: "";
-  position: fixed;
-  top: 0;
-  bottom: 0;
-  width: 110px;
-  pointer-events: none;
-  z-index: 0;
-  opacity: .75;
-  background:
-    repeating-radial-gradient(
-      ellipse at left center,
-      transparent 0 12px,
-      #d6ad65 13px 14px,
-      transparent 15px 25px
-    );
-  mask-image: linear-gradient(90deg, black, transparent);
-}
-
-body::before { left: 0; }
-body::after { right: 0; transform: scaleX(-1); }
-
-header, main, footer {
-  position: relative;
-  z-index: 1;
-}
-
-header {
-  background: #210811 !important;
-  border-bottom: 2px solid var(--dorado) !important;
-  box-shadow: 0 5px 0 #210811, 0 6px 0 #8c6534;
-}
-
-h1, h2, h3 {
-  color: var(--oro-claro) !important;
-  font-family: Georgia, serif !important;
-  font-weight: normal !important;
-}
-
-main {
-  max-width: 1150px;
-  margin: auto;
-  padding: 55px 6%;
-}
-
-main h1 {
-  text-align: center;
-  letter-spacing: 2px;
-  text-shadow: 0 3px 15px #120308;
-}
-
-#catalogo {
-  display: grid !important;
-  grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
-  gap: 26px;
-  margin-top: 35px;
-}
-
-.producto, .ficha {
-  position: relative;
-  overflow: hidden;
-  padding: 32px !important;
-  border: 1px solid var(--dorado) !important;
-  border-radius: 0 !important;
-  background:
-    radial-gradient(ellipse at top, #591626, #2c0a14 65%, #1c070e) !important;
-  box-shadow: 0 12px 28px #100307;
-  transition: transform .25s, box-shadow .25s;
-}
-
-.producto::before, .ficha::before {
-  content: "";
-  position: absolute;
-  inset: 8px;
-  border: 1px solid #d6ad6560;
-  pointer-events: none;
-}
-
-.producto::after, .ficha::after {
-  content: "";
-  position: absolute;
-  top: 15px;
-  right: 15px;
-  width: 25px;
-  height: 25px;
-  border-top: 2px solid var(--dorado);
-  border-right: 2px solid var(--dorado);
-  pointer-events: none;
-}
-
-.producto:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 18px 35px #100307;
-}
-
-.producto h2 {
-  font-size: 32px;
-  margin: 16px 0 8px;
-}
-
-.producto p, .ficha p {
-  line-height: 1.75;
-}
-
-.boton {
-  display: inline-block;
-  padding: 12px 22px;
-  border: 1px solid var(--dorado) !important;
-  border-radius: 0 !important;
-  background: #250a13 !important;
-  color: var(--oro-claro) !important;
-  text-decoration: none;
-  letter-spacing: 1px;
-}
-
-.boton:hover {
-  background: var(--dorado) !important;
-  color: var(--vino) !important;
-}
-
-footer {
-  border-top: 2px solid var(--dorado);
-  background: #210811 !important;
-}
-
-@media (max-width: 700px) {
-  body::before, body::after {
-    width: 35px;
-    opacity: .35;
-  }
-
-  main {
-    padding: 35px 5%;
-  }
-}
-</style>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -166,53 +12,34 @@ footer {
 
   <style>
     :root {
-      --vino: #19050b;
-      --borgoña: #360b17;
-      --dorado: #d6ad65;
-      --oro-claro: #f0d69a;
-      --crema: #fff5e8;
+      --crema: #FFF5E8;
+      --beige: #F5E8D5;
+      --arena: #E8D2B5;
+      --borgona: #6B2638;
+      --dorado: #C49A55;
+      --texto: #49352F;
+      --blanco: #FFFFFF;
     }
 
     * {
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
       min-height: 100vh;
-      color: var(--crema);
+      color: var(--texto);
       font-family: Georgia, serif;
-      background:
-        radial-gradient(ellipse at 50% 0%, #4a1322, #210811 48%, #130409 100%);
-      background-attachment: fixed;
+      background: var(--crema);
     }
 
-    /* Curvas doradas de los laterales */
-    body::before,
-    body::after {
-      content: "";
-      position: fixed;
-      top: 0;
-      bottom: 0;
-      width: 150px;
-      pointer-events: none;
-      z-index: 0;
-      opacity: .85;
-      background-repeat: no-repeat;
-      background-size: 100% 100%;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 900' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23d6ad65'%3E%3Cpath stroke-width='2' d='M5 0 C155 120 10 260 105 400 S20 720 5 900'/%3E%3Cpath stroke-width='1' d='M18 0 C168 120 23 260 118 400 S33 720 18 900'/%3E%3Cpath stroke-width='1' d='M31 0 C181 120 36 260 131 400 S46 720 31 900'/%3E%3C/g%3E%3C/svg%3E");
-    }
-
-    body::before {
-      left: 0;
-    }
-
-    body::after {
-      right: 0;
-      transform: scaleX(-1);
-    }
-
-    header, main, footer {
+    header,
+    main,
+    footer {
       position: relative;
       z-index: 1;
     }
@@ -223,15 +50,27 @@ footer {
       align-items: center;
       flex-wrap: wrap;
       gap: 18px;
-      padding: 22px 7%;
-      background: #19050bf2;
-      border-bottom: 1px solid var(--dorado);
-      box-shadow: 0 5px 24px #100307;
+      padding: 15px 7%;
+      background: var(--beige);
+      border-bottom: 2px solid var(--dorado);
+      box-shadow: 0 4px 14px #49352f12;
+    }
+
+    .identidad {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-fil img {
+      width: 58px;
+      height: 58px;
+      object-fit: contain;
     }
 
     .marca {
-      color: var(--oro-claro);
-      font-size: 32px;
+      color: var(--borgona);
+      font-size: 29px;
       font-weight: bold;
       letter-spacing: 1px;
       text-decoration: none;
@@ -240,50 +79,51 @@ footer {
     nav {
       display: flex;
       flex-wrap: wrap;
-      gap: 20px;
+      gap: 22px;
     }
 
     nav a {
-      color: var(--crema);
+      color: var(--borgona);
       text-decoration: none;
       font-family: Arial, sans-serif;
       font-size: 13px;
+      font-weight: bold;
       letter-spacing: 1px;
+      transition: color .2s;
     }
 
     nav a:hover {
-      color: var(--oro-claro);
+      color: var(--dorado);
     }
 
     main {
       width: min(1100px, 88%);
       margin: auto;
-      padding: 45px 0;
+      padding: 40px 0;
     }
 
-    /* Portada */
-.hero {
-  position: relative;
-  min-height: 500px;
-  display: grid;
-  place-items: center;
-  text-align: center;
-  padding: 55px 30px;
-  border: 1px solid var(--dorado);
-  outline: 1px solid #d6ad6570;
-  outline-offset: -10px;
+    .hero {
+      position: relative;
+      min-height: 500px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 55px 30px;
+      border: 1px solid var(--dorado);
+      outline: 1px solid #C49A5570;
+      outline-offset: -10px;
 
-  background:
-    linear-gradient(
-      90deg,
-      rgba(24, 5, 11, 0.75) 0%,
-      rgba(50, 11, 22, 0.30) 50%,
-      rgba(24, 5, 11, 0.75) 100%
-    ),
-    url("fondo-navidad.jpg") center center / cover no-repeat;
+      background:
+        linear-gradient(
+          90deg,
+          rgba(255, 245, 232, .90),
+          rgba(245, 232, 213, .78),
+          rgba(255, 245, 232, .90)
+        ),
+        url("fondo-navidad.jpg") center center / cover no-repeat;
 
-  box-shadow: 0 15px 45px #100307;
-}
+      box-shadow: 0 12px 35px #49352f18;
+    }
 
     .hero::before,
     .hero::after {
@@ -315,25 +155,29 @@ footer {
     .etiqueta {
       font-family: Arial, sans-serif;
       font-size: 12px;
-      letter-spacing: 5px;
+      letter-spacing: 4px;
       color: var(--dorado);
+      font-weight: bold;
     }
 
-    h1, h2, h3 {
+    h1,
+    h2,
+    h3 {
       font-weight: normal;
-      color: var(--oro-claro);
+      color: var(--borgona);
     }
 
-    h1 {
+    .hero h1 {
       margin: 15px 0;
-      font-size: clamp(58px, 9vw, 105px);
-      line-height: .95;
+      font-size: clamp(52px, 9vw, 90px);
+      line-height: 1;
+      color: var(--borgona);
     }
 
     .slogan {
       font-size: 22px;
       font-style: italic;
-      color: var(--oro-claro);
+      color: var(--borgona);
     }
 
     p {
@@ -344,7 +188,6 @@ footer {
       margin: 18px auto;
     }
 
-    /* Adorno central */
     .adorno {
       display: flex;
       align-items: center;
@@ -378,8 +221,9 @@ footer {
       display: inline-block;
       padding: 13px 24px;
       border: 1px solid var(--dorado);
-      background: #270912;
-      color: var(--oro-claro);
+      border-radius: 5px;
+      background: var(--borgona);
+      color: var(--crema);
       text-decoration: none;
       font-family: Arial, sans-serif;
       font-size: 13px;
@@ -390,7 +234,7 @@ footer {
     .boton:hover,
     .categoria a:hover {
       background: var(--dorado);
-      color: var(--vino);
+      color: var(--borgona);
     }
 
     .seccion {
@@ -400,7 +244,7 @@ footer {
 
     .seccion h2 {
       margin: 8px 0;
-      font-size: clamp(34px, 5vw, 54px);
+      font-size: clamp(32px, 5vw, 48px);
     }
 
     .seccion p {
@@ -423,39 +267,43 @@ footer {
       text-align: center;
       padding: 35px 24px;
       border: 1px solid var(--dorado);
-      background-color: #310b16;
-      box-shadow: 0 12px 28px #100307;
-      transition: transform .25s;
+      border-radius: 8px;
+      background-color: var(--beige);
+      box-shadow: 0 10px 25px #49352f12;
+      transition: transform .25s, box-shadow .25s;
+      overflow: hidden;
     }
 
     .categoria:hover {
       transform: translateY(-5px);
+      box-shadow: 0 15px 30px #49352f20;
     }
 
     .categoria::before {
       content: "";
       position: absolute;
       inset: 8px;
-      border: 1px solid #d6ad654d;
+      border: 1px solid #C49A5570;
+      border-radius: 5px;
       pointer-events: none;
     }
 
     .categoria.cocina {
       background:
-        linear-gradient(#210710c9, #210710ed),
-        url("cocina.jpg") center/cover;
+        linear-gradient(#FFF5E8D9, #F5E8D5E8),
+        url("cocina.jpg") center / cover;
     }
 
     .categoria.costura {
       background:
-        linear-gradient(#210710c9, #210710ed),
-        url("costura.jpg") center/cover;
+        linear-gradient(#FFF5E8D9, #F5E8D5E8),
+        url("costura.jpg") center / cover;
     }
 
     .categoria.manualidades {
       background:
-        linear-gradient(#210710c9, #210710ed),
-        url("manualidades.jpg") center/cover;
+        linear-gradient(#FFF5E8D9, #F5E8D5E8),
+        url("manualidades.jpg") center / cover;
     }
 
     .numero {
@@ -481,7 +329,7 @@ footer {
       text-align: center;
       border-top: 1px solid var(--dorado);
       border-bottom: 1px solid var(--dorado);
-      background: #250811a8;
+      background: var(--beige);
     }
 
     .cierre h2 {
@@ -494,26 +342,89 @@ footer {
     }
 
     footer {
-      padding: 35px 20px;
+      padding: 30px 20px;
       text-align: center;
-      background: #19050b;
+      background: var(--beige);
       border-top: 1px solid var(--dorado);
-      color: var(--oro-claro);
+      color: var(--borgona);
     }
 
     footer p {
       margin: 6px;
     }
 
+    footer .marca {
+      font-size: 25px;
+    }
+
+    /* Asistente Kiki */
+
+    .kiki-asistente {
+      position: fixed;
+      right: 22px;
+      bottom: 20px;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .kiki-boton {
+      width: 85px;
+      height: 85px;
+      padding: 5px;
+      border: 2px solid var(--dorado);
+      border-radius: 50%;
+      background: var(--beige);
+      cursor: pointer;
+      box-shadow: 0 5px 18px #49352f25;
+      transition: transform .2s;
+    }
+
+    .kiki-boton:hover {
+      transform: scale(1.06);
+    }
+
+    .kiki-boton img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .kiki-mensaje {
+      display: none;
+      width: min(280px, 75vw);
+      padding: 17px;
+      border: 1px solid var(--dorado);
+      border-radius: 10px;
+      background: var(--blanco);
+      color: var(--texto);
+      font-size: 14px;
+      line-height: 1.6;
+      box-shadow: 0 5px 20px #49352f20;
+    }
+
+    .kiki-mensaje.visible {
+      display: block;
+    }
+
     @media (max-width: 760px) {
-      body::before,
-      body::after {
-        width: 45px;
-        opacity: .35;
+      header {
+        justify-content: center;
       }
 
-      header, nav {
+      .marca {
+        font-size: 23px;
+      }
+
+      nav {
         justify-content: center;
+        gap: 14px;
+      }
+
+      nav a {
+        font-size: 11px;
       }
 
       main {
@@ -532,6 +443,16 @@ footer {
       .categoria {
         min-height: 280px;
       }
+
+      .kiki-asistente {
+        right: 12px;
+        bottom: 12px;
+      }
+
+      .kiki-boton {
+        width: 70px;
+        height: 70px;
+      }
     }
   </style>
 </head>
@@ -539,16 +460,15 @@ footer {
 <body>
 
   <header>
-    
-<div class="identidad">
-  <a href="index.html" class="logo-fil">
-    <img src="logo.png" alt="Logo de Fil & Saveur">
-  </a>
+    <div class="identidad">
+      <a href="index.html" class="logo-fil">
+        <img src="logo.png" alt="Logo de Fil & Saveur">
+      </a>
 
-  <a class="marca" href="index.html">
-    Fil & Saveur
-  </a>
-</div>
+      <a class="marca" href="index.html">
+        Fil & Saveur
+      </a>
+    </div>
 
     <nav aria-label="Navegación principal">
       <a href="index.html">Inicio</a>
@@ -562,6 +482,7 @@ footer {
 
     <section class="hero">
       <div class="hero-contenido">
+
         <p class="etiqueta">COLECCIÓN NAVIDEÑA</p>
 
         <div class="adorno"><span></span></div>
@@ -582,12 +503,16 @@ footer {
         <a class="boton" href="#categorias">
           Explorar catálogo
         </a>
+
       </div>
     </section>
 
     <section class="seccion" id="categorias">
+
       <p class="etiqueta">NUESTRA COLECCIÓN</p>
+
       <h2>Encuentra tu regalo ideal</h2>
+
       <div class="adorno"><span></span></div>
 
       <p>
@@ -596,13 +521,16 @@ footer {
         Explora cada colección y encuentra
         un detalle especial para regalar.
       </p>
+
     </section>
 
     <div class="categorias">
 
       <article class="categoria cocina">
         <span class="numero">COLECCIÓN 01</span>
+
         <h3>Cocina</h3>
+
         <div class="adorno"><span></span></div>
 
         <p>
@@ -618,7 +546,9 @@ footer {
 
       <article class="categoria costura">
         <span class="numero">COLECCIÓN 02</span>
+
         <h3>Costura</h3>
+
         <div class="adorno"><span></span></div>
 
         <p>
@@ -634,7 +564,9 @@ footer {
 
       <article class="categoria manualidades">
         <span class="numero">COLECCIÓN 03</span>
+
         <h3>Manualidades</h3>
+
         <div class="adorno"><span></span></div>
 
         <p>
@@ -651,8 +583,11 @@ footer {
     </div>
 
     <section class="cierre">
+
       <p class="etiqueta">UN DETALLE ESPECIAL</p>
+
       <h2>Regalos que cuentan historias</h2>
+
       <div class="adorno"><span></span></div>
 
       <p>
@@ -662,6 +597,7 @@ footer {
         de cocina, costura y manualidades para celebrar
         una Navidad especial.
       </p>
+
     </section>
 
   </main>
@@ -671,23 +607,38 @@ footer {
     <p>Hecho con pasión, servido con amor</p>
     <p>The Luz en Loop · 2026</p>
   </footer>
-<div class="kiki-asistente">
-  <div class="kiki-mensaje" id="mensajeKiki">
-    Un buen regalo no es el más caro, sino el que se da con más amor, detalle y sentimiento, porque cada presente lleva un pedacito de ti.
+
+  <!-- Asistente Kiki -->
+
+  <div class="kiki-asistente">
+
+    <div class="kiki-mensaje" id="mensajeKiki">
+      Un buen regalo no es el más caro, sino el que se da
+      con más amor, detalle y sentimiento, porque cada
+      presente lleva un pedacito de ti.
+    </div>
+
+    <button
+      class="kiki-boton"
+      id="botonKiki"
+      aria-label="Hablar con Kiki"
+      aria-expanded="false"
+    >
+      <img src="kiki.png.png" alt="Kiki, mascota de Fil & Saveur">
+    </button>
+
   </div>
 
-  <button class="kiki-boton" id="botonKiki" aria-label="Hablar con Kiki" aria-expanded="false">
-    <img src="kiki.png.png" alt="Kiki, mascota de Fil & Saveur">
-  </button>
-</div>
   <script>
-const botonKiki = document.getElementById("botonKiki");
-const mensajeKiki = document.getElementById("mensajeKiki");
+    const botonKiki = document.getElementById("botonKiki");
+    const mensajeKiki = document.getElementById("mensajeKiki");
 
-botonKiki.addEventListener("click", () => {
-  const abierto = mensajeKiki.classList.toggle("visible");
-  botonKiki.setAttribute("aria-expanded", abierto);
-});
-</script>
+    botonKiki.addEventListener("click", () => {
+      const abierto = mensajeKiki.classList.toggle("visible");
+
+      botonKiki.setAttribute("aria-expanded", abierto);
+    });
+  </script>
+
 </body>
 </html>
