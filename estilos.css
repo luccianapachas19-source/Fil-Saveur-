@@ -418,6 +418,21 @@ footer strong {
   object-fit: contain;
 }
 
+/* Animación de Kiki */
+.kiki-boton {
+  animation: flotarKiki 3s ease-in-out infinite;
+}
+
+@keyframes flotarKiki {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
 .kiki-boton::before,
 .kiki-boton::after {
   content: "✦";
