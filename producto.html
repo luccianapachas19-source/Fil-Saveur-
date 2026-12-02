@@ -12,115 +12,114 @@
 
   <style>
     :root {
-      --vino: #19050b;
-      --borgoña: #360b17;
-      --dorado: #d6ad65;
-      --oro-claro: #f0d69a;
-      --crema: #fff5e8;
+      --crema: #FFF5E8;
+      --beige: #F5E8D5;
+      --arena: #E8D2B5;
+      --borgona: #6B2638;
+      --dorado: #C49A55;
+      --texto: #49352F;
+      --blanco: #FFFFFF;
     }
 
     * {
       box-sizing: border-box;
     }
 
-    body {
+    body.pagina-producto {
       margin: 0;
       min-height: 100vh;
-      color: var(--crema);
+      color: var(--texto);
       font-family: Georgia, serif;
-      background: radial-gradient(
-        ellipse at 50% 0%,
-        #4a1322,
-        #210811 48%,
-        #130409 100%
-      );
-      background-attachment: fixed;
+      background: var(--crema);
     }
 
-    header, main, footer {
-      position: relative;
-      z-index: 1;
-    }
-
-    header {
+    .pagina-producto header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 20px;
-      padding: 20px 6%;
-      background: #210811;
+      padding: 16px 6%;
+      background: var(--beige);
       border-bottom: 2px solid var(--dorado);
-      box-shadow: 0 5px 0 #210811, 0 6px 0 #8c6534;
+      box-shadow: 0 4px 12px #49352f15;
     }
 
-    .logo-fil img {
-      width: 65px;
-      height: 65px;
+    .pagina-producto .logo-fil img {
+      width: 58px;
+      height: 58px;
       object-fit: contain;
     }
 
-    .marca {
-      font-size: 25px;
-      color: var(--oro-claro);
+    .pagina-producto .marca {
+      font-size: 27px;
+      color: var(--borgona);
+      font-weight: bold;
+      letter-spacing: 1px;
     }
 
-    a {
-      color: var(--oro-claro);
+    .pagina-producto a {
+      color: var(--borgona);
       text-decoration: none;
     }
 
-    main {
+    .pagina-producto .enlace-inicio {
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    .pagina-producto main {
       width: 100%;
       max-width: 1100px;
       margin: 40px auto;
       padding: 0 5%;
     }
 
-    .ficha {
+    .pagina-producto .ficha {
       position: relative;
       width: 100%;
       padding: 40px;
       border: 1px solid var(--dorado);
-      background: radial-gradient(
-        ellipse at top,
-        #591626,
-        #2c0a14 65%,
-        #1c070e
-      );
-      box-shadow: 0 12px 28px #100307;
+      border-radius: 12px;
+      background: var(--blanco);
+      box-shadow: 0 10px 30px #49352f12;
     }
 
-    .ficha::before {
+    .pagina-producto .ficha::before {
       content: "";
       position: absolute;
-      inset: 8px;
-      border: 1px solid #d6ad6560;
+      inset: 9px;
+      border: 1px solid #C49A5540;
+      border-radius: 7px;
       pointer-events: none;
     }
 
-    h1, h2, h3 {
-      color: var(--oro-claro);
+    .pagina-producto h1,
+    .pagina-producto h2,
+    .pagina-producto h3 {
+      color: var(--borgona);
       font-family: Georgia, serif;
       font-weight: normal;
     }
 
-    h1 {
+    .pagina-producto h1 {
       text-align: center;
-      font-size: clamp(35px, 6vw, 55px);
-      letter-spacing: 2px;
-      text-shadow: 0 3px 15px #120308;
+      font-size: clamp(34px, 6vw, 52px);
+      letter-spacing: 1px;
+      margin: 18px 0 28px;
     }
 
-    p {
+    .pagina-producto p {
       line-height: 1.75;
     }
 
-    small {
+    .pagina-producto .subtitulo {
       color: var(--dorado);
       letter-spacing: 2px;
+      font-size: 12px;
+      font-weight: bold;
     }
 
-    .detalle-regalo {
+    .pagina-producto .detalle-regalo {
       display: grid;
       grid-template-columns: 280px 1fr;
       gap: 30px;
@@ -128,157 +127,210 @@
       margin: 25px 0;
     }
 
-    .imagen-regalo {
+    .pagina-producto .imagen-regalo {
       width: 100%;
       aspect-ratio: 1 / 1;
       object-fit: cover;
       border: 2px solid var(--dorado);
+      border-radius: 8px;
+      background: var(--beige);
     }
 
-    .descripcion-regalo {
+    .pagina-producto .descripcion-regalo {
       padding: 25px;
       min-height: 180px;
-      background: #210811;
-      border: 1px solid var(--dorado);
+      background: var(--beige);
+      border: 1px solid var(--arena);
+      border-radius: 8px;
     }
 
-    .precio-producto {
-      color: var(--oro-claro);
-      font-size: 26px;
+    .pagina-producto .descripcion-regalo h2 {
+      margin-top: 0;
+    }
+
+    .pagina-producto .precio-producto {
+      margin: 18px 0 5px;
+      color: var(--borgona);
+      font-size: 30px;
       font-weight: bold;
-      margin-top: 15px;
     }
 
-    .unidad-producto {
-      font-size: 15px;
-      font-weight: normal;
+    .pagina-producto .unidad-producto {
+      color: #80634B;
+      font-size: 14px;
     }
 
-    .pago-yape {
-      margin-top: 30px;
-      padding: 25px;
-      text-align: center;
-      background: #210811;
-      border: 1px solid var(--dorado);
-    }
-
-    .qr-yape {
-      display: block;
-      width: 210px;
-      max-width: 100%;
-      aspect-ratio: 1 / 1;
-      object-fit: contain;
-      margin: 20px auto;
-      padding: 8px;
-      background: white;
-      border: 2px solid var(--dorado);
-    }
-
-    .pedido {
+    .pagina-producto .pedido {
       width: 100%;
       margin-top: 30px;
-      padding: 25px;
-      border: 1px solid var(--dorado);
-      background: #210811;
+      padding: 28px;
+      border: 1px solid var(--arena);
+      border-radius: 8px;
+      background: var(--beige);
     }
 
-    .pedido form {
+    .pagina-producto .pedido h2 {
+      margin-top: 0;
+    }
+
+    .pagina-producto .pedido form {
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .pedido label {
-      color: var(--oro-claro);
+    .pagina-producto .pedido label {
+      color: var(--borgona);
       margin-top: 8px;
+      font-weight: bold;
     }
 
-    .pedido input,
-    .pedido textarea {
+    .pagina-producto .pedido input,
+    .pagina-producto .pedido textarea {
       width: 100%;
       padding: 12px;
-      border: 1px solid var(--dorado);
-      background: var(--crema);
-      color: var(--borgoña);
+      border: 1px solid var(--arena);
+      border-radius: 5px;
+      background: var(--blanco);
+      color: var(--texto);
       font: inherit;
     }
 
-    .pedido textarea {
-      min-height: 120px;
+    .pagina-producto .pedido input:focus,
+    .pagina-producto .pedido textarea:focus {
+      outline: 2px solid var(--dorado);
+      border-color: var(--dorado);
+    }
+
+    .pagina-producto .pedido textarea {
+      min-height: 110px;
       resize: vertical;
     }
 
-    .pedido button {
-      padding: 13px;
-      margin-top: 12px;
-      background: #941f2b;
+    .pagina-producto .pedido button {
+      padding: 14px;
+      margin-top: 15px;
+      background: var(--borgona);
       color: var(--crema);
       border: 1px solid var(--dorado);
+      border-radius: 5px;
       cursor: pointer;
       font: inherit;
+      font-weight: bold;
+      transition: background 0.2s;
     }
 
-    .pedido button:hover {
-      background: #b12a38;
+    .pagina-producto .pedido button:hover {
+      background: #853449;
     }
 
-    .pedido button:disabled {
+    .pagina-producto .pedido button:disabled {
       opacity: .6;
       cursor: wait;
     }
 
-    #estadoPedido {
+    .pagina-producto #estadoPedido {
       min-height: 24px;
-      margin: 5px 0;
+      margin: 8px 0 0;
+      color: var(--borgona);
+      font-weight: bold;
     }
 
-    .boton {
+    .pagina-producto .pago-yape {
+      margin-top: 28px;
+      padding: 25px;
+      text-align: center;
+      border: 1px solid var(--dorado);
+      border-radius: 8px;
+      background: var(--crema);
+    }
+
+    .pagina-producto .pago-yape h2 {
+      margin-top: 0;
+    }
+
+    .pagina-producto .qr-yape {
+      display: block;
+      width: 210px;
+      max-width: 100%;
+      height: auto;
+      margin: 18px auto;
+      padding: 8px;
+      background: var(--blanco);
+      border: 1px solid var(--arena);
+      border-radius: 8px;
+    }
+
+    .pagina-producto .texto-yape {
+      font-size: 14px;
+      color: var(--texto);
+    }
+
+    .pagina-producto .boton {
       display: inline-block;
-      margin-top: 20px;
+      margin-top: 25px;
       padding: 12px 22px;
       border: 1px solid var(--dorado);
-      background: #250a13;
-      color: var(--oro-claro);
+      border-radius: 5px;
+      background: var(--borgona);
+      color: var(--crema);
       text-decoration: none;
       letter-spacing: 1px;
+      transition: background 0.2s;
     }
 
-    .boton:hover {
-      background: var(--dorado);
-      color: var(--vino);
+    .pagina-producto .boton:hover {
+      background: #853449;
+    }
+
+    .pagina-producto footer {
+      padding: 22px;
+      text-align: center;
+      color: var(--borgona);
+      background: var(--beige);
+      border-top: 1px solid var(--dorado);
     }
 
     @media (max-width: 700px) {
-      header {
+      .pagina-producto header {
         gap: 10px;
-        padding: 15px 5%;
+        padding: 13px 5%;
       }
 
-      .logo-fil img {
-        width: 48px;
-        height: 48px;
+      .pagina-producto .logo-fil img {
+        width: 45px;
+        height: 45px;
       }
 
-      .marca {
+      .pagina-producto .marca {
         font-size: 20px;
       }
 
-      .ficha {
-        padding: 22px;
+      .pagina-producto .enlace-inicio {
+        font-size: 14px;
       }
 
-      .detalle-regalo {
+      .pagina-producto .ficha {
+        padding: 23px;
+      }
+
+      .pagina-producto .detalle-regalo {
         grid-template-columns: 1fr;
       }
 
-      .pedido {
+      .pagina-producto .imagen-regalo {
+        max-width: 320px;
+        margin: auto;
+      }
+
+      .pagina-producto .pedido {
         padding: 18px;
       }
     }
   </style>
 </head>
 
-<body>
+<body class="pagina-producto">
 
   <header>
     <a href="index.html" class="logo-fil">
@@ -287,12 +339,17 @@
 
     <div class="marca">Fil & Saveur</div>
 
-    <a href="index.html">Inicio</a>
+    <a href="index.html" class="enlace-inicio">Inicio</a>
   </header>
 
   <main>
     <div class="ficha" id="ficha"></div>
   </main>
+
+  <footer>
+    <p>The Luz en Loop · 2026</p>
+    <p>Hecho con pasión, servido con amor.</p>
+  </footer>
 
   <script src="catalogo.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -343,14 +400,13 @@
           : "";
 
         ficha.innerHTML = `
-          <small>
+          <span class="subtitulo">
             FIL & SAVEUR · ${producto.categoria.toUpperCase()}
-          </small>
+          </span>
 
           <h1>${producto.nombre}</h1>
 
           <div class="detalle-regalo">
-
             ${producto.imagen ? `
               <img
                 class="imagen-regalo"
@@ -360,24 +416,24 @@
             ` : ""}
 
             <div class="descripcion-regalo">
-              <h2>Nuestro producto: ${producto.nombre}</h2>
+              <h2>Nuestro producto</h2>
 
               <p>${producto.descripcion}</p>
 
               <div class="precio-producto">
                 ${precioHTML}
-                ${unidadHTML}
               </div>
-            </div>
 
+              ${unidadHTML}
+            </div>
           </div>
 
           <section class="pago-yape">
-            <h2>¡Paga fácilmente con Yape!</h2>
+            <h2>Medios de pago</h2>
 
             <p>
-              Escanea nuestro código QR para realizar tu pago, o yapea al número:
-              958543454.
+              Puedes realizar tu pago mediante Yape.
+              Escanea el código QR para continuar.
             </p>
 
             <img
@@ -386,8 +442,8 @@
               alt="Código QR de Yape de Fil & Saveur"
             >
 
-            <p>
-              Una vez realizado el pago, conserva tu comprobante.
+            <p class="texto-yape">
+              Recuerda confirmar tu pago con nuestro equipo.
             </p>
           </section>
 
@@ -395,7 +451,7 @@
             <h2>Haz tu pedido</h2>
 
             <p>
-              Completa los datos necesarios para solicitar tu producto
+              Completa los datos para registrar tu pedido
               y personalizar tu regalo.
             </p>
 
